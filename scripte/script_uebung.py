@@ -1,6 +1,7 @@
 import random
 import streamlit as st
-from zahlen import*
+from zahlen import *
+
 
 class Script_Uebung:
 
@@ -10,15 +11,23 @@ class Script_Uebung:
         st.session_state["ueb_a"] = a
         st.session_state["ueb_b"] = b
         st.session_state["ueb_modus"] = modus
+        st.session_state["ueb_status"] = ""
         st.session_state["ueb_feedback"] = ""
-
 
     def scriptuebung(self):
         st.subheader("Übungsmodus für ggT und kgV")
-        aufgabentyp = st.radio("Was möchtest du üben?", ["ggT", "kgV"], horizontal=True, key="ueb_typ_radio",)
+        aufgabentyp = st.radio(
+            "Was möchtest du üben?",
+            ["ggT", "kgV"],
+            horizontal=True,
+            key="ueb_typ_radio",
+        )
 
-        if ("ueb_a" not in st.session_state or st.session_state.get("ueb_modus") != aufgabentyp):
-            self._neueaufgabe(aufgabentyp, )
+        if (
+            "ueb_a" not in st.session_state
+            or st.session_state.get("ueb_modus") != aufgabentyp
+        ):
+            self._neueaufgabe(aufgabentyp)
 
         a = st.session_state["ueb_a"]
         b = st.session_state["ueb_b"]
@@ -26,16 +35,26 @@ class Script_Uebung:
 
         st.markdown(f"### Aufgabe: Bestimme das **{aufgabentyp}** von **{a}** und **{b}**.")
 
-        antwort = st.number_input("Deine Lösung", value=1, step=1, key="ueb_antwort_input",)
+        antwort = st.number_input(
+            "Deine Lösung",
+            value=1,
+            step=1,
+            key="ueb_antwort_input",
+        )
 
         col1, col2 = st.columns(2)
         with col1:
             if st.button("Lösung prüfen", key="btn_ueb_pruefen"):
                 if int(antwort) == int(loesung):
-                    st.session_state["ueb_feedback"] = ("success", f"Richtig! Das {aufgabentyp} von {a} und {b} ist **{loesung}**.",)
-            else:
-                st.session_state["ueb_feedback"] = "error"
-                st.session_state =None (f"Noch nicht ganz. Deine Eingabe war {int(antwort)}. Versuche es noch einmal oder nutze den Tipp.",)
+                    st.session_state["ueb_status"] = "success"
+                    st.session_state["ueb_feedback"] = (
+                        f"Richtig! Das {aufgabentyp} von {a} und {b} ist **{loesung}**."
+                    )
+                else:
+                    st.session_state["ueb_status"] = "error"
+                    st.session_state["ueb_feedback"] = (
+                        f"Noch nicht ganz. Deine Eingabe war {int(antwort)}. Versuche es noch einmal oder nutze den Tipp."
+                    )
         with col2:
             if st.button("Neue Aufgabe", key="btn_ueb_neu"):
                 self._neueaufgabe(aufgabentyp)
@@ -62,7 +81,7 @@ class Script_Uebung:
                 while y != 0:
                     st.write(f"• {x} = {x // y} · {y} + {x % y}")
                     x, y = y, x % y
-                else:
-                    g = ggt(a, b)
-                    st.write(f"• ggT({a}, {b}) = {g}")
-                    st.write(f"• kgV = ({a} · {b}) : {g} = {(a * b) // g}")
+            else:
+                g = ggt(a, b)
+                st.write(f"• ggT({a}, {b}) = {g}")
+                st.write(f"• kgV = ({a} · {b}) : {g} = {(a * b) // g}")
