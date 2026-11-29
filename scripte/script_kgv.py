@@ -3,7 +3,7 @@ from zahlen import*
 
 class Script_Kgv:
 
-    def script_kgv(self):
+    def scriptkgv(self):
 
         # st.subheader("Kleinstes gemeinsames Vielfaches (kgV)")
         a_kgv = st.number_input("Zahl A", value = 12, step = 1, key = "input_a_kgv")

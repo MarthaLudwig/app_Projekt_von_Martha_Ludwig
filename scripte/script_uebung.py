@@ -1,10 +1,10 @@
 import random
 import streamlit as st
-from zahlen import ggt, kgv
+from zahlen import*
 
 class Script_Uebung:
 
-    def _neue_aufgabe(self, modus):
+    def _neueaufgabe(self, modus):
         a = random.randint(4, 36)
         b = random.randint(4, 36)
         st.session_state["ueb_a"] = a
@@ -13,12 +13,12 @@ class Script_Uebung:
         st.session_state["ueb_feedback"] = None
 
 
-    def script_uebung(self):
+    def scriptuebung(self):
         st.subheader("Übungsmodus für ggT und kgV")
         aufgabentyp = st.radio("Was möchtest du üben?", ["ggT", "kgV"], horizontal=True, key="ueb_typ_radio",)
 
         if ("ueb_a" not in st.session_state or st.session_state.get("ueb_modus") != aufgabentyp):
-            self._neue_aufgabe(aufgabentyp)
+            self._neueaufgabe(aufgabentyp)
 
         a = st.session_state["ueb_a"]
         b = st.session_state["ueb_b"]
@@ -37,8 +37,8 @@ class Script_Uebung:
                 st.session_state["ueb_feedback"] = ("error", f"Noch nicht ganz. Deine Eingabe war {int(antwort)}. Versuche es noch einmal oder nutze den Tipp.",)
         with col2:
             if st.button("Neue Aufgabe", key="btn_ueb_neu"):
-                self._neue_aufgabe(aufgabentyp)
-            st.rerun()
+                self._neueaufgabe(aufgabentyp)
+                st.rerun()
 
         feedback = st.session_state.get("ueb_feedback")
         if feedback:

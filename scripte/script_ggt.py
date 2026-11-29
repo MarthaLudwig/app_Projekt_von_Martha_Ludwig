@@ -3,7 +3,7 @@ from zahlen import*
 
 class Script_Ggt:
 
-    def ggt_rechenweg(self, a, b):
+    def ggtrechenweg(self, a, b):
         x, y = abs(int(a)), abs(int(b))
         schritte = []
         while y != 0:
@@ -13,7 +13,7 @@ class Script_Ggt:
             x, y = y, r
         return x, schritte
 
-    def script_ggt(self):
+    def scriptggt(self):
 
         # st.subheader("Größter gemeinsamer Teiler (ggT)")
         a_ggt = st.number_input("Zahl A", value = 12, step = 1, key = "input_a_ggt")
@@ -22,7 +22,7 @@ class Script_Ggt:
         if st.button("Berechnen ggt", key = "btn_ggt"):
 
             ergebnis = ggt(int(a_ggt), int(b_ggt))
-            _, schritte = self.ggt_rechenweg(a_ggt, b_ggt)
+            _, schritte = self.ggtrechenweg(a_ggt, b_ggt)
             st.success(f"Der ggT von {int(a_ggt)} und {int(b_ggt)} ist: {ergebnis}")
 
             with st.expander("Rechenweg anzeigen (Euklidischer Algorithmus)"):
