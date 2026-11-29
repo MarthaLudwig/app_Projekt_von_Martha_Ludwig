@@ -23,4 +23,4 @@ elif auswahl == "KGV berechnen":
 
 elif auswahl == "Übungsmodus":
 
-    script_uebung()
+    scriptuebung()
