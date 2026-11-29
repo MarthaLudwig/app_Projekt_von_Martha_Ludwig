@@ -7,7 +7,7 @@ st.title("Mathe-App von Martha Ludwig")
 st.write("Wähle im Menü aus, welches Programm du starten möchtest:")
 
 # Auswahlmenü auf der Startseite (oder st.sidebar für die Seitenleiste)
-auswahl = st.selectbox("Programm auswählen", ["Startseite", "GGT berechnen", "KGV berechnen"])
+auswahl = st.selectbox("Programm auswählen", ["Startseite", "GGT berechnen", "KGV berechnen", "Übungsmodus"])
 
 if auswahl == "Startseite":
 
@@ -20,3 +20,7 @@ elif auswahl == "GGT berechnen":
 elif auswahl == "KGV berechnen":
 
     scriptkgv()
+
+elif auswahl == "Übungsmodus":
+
+    script_uebung()

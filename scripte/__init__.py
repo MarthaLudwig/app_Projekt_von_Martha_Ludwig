@@ -1,10 +1,12 @@
 # Importiere Funktionen aus den Untermoduln in den Paket-Namensraum
 from .script_ggt import*
 from .script_kgv import*
+from .script_uebung import*
 
 # Instanzen direkt ins Paket erstellen
 script_ggt = Script_Ggt()
 script_kgv = Script_Kgv()
+script_uebung = S
 
 scriptggt = script_ggt.scriptggt
 scriptkgv = script_kgv.scriptkgv
