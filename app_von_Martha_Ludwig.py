@@ -23,7 +23,7 @@ if bereich == "Start & Übungsheft":
         "Merkblatt, Aufgabenblöcke und ausführliche Rechenwege."
     )
     st.link_button(
-        "Übungsheft ggT & kgV kaufen (PDF)",
+        "Übungsheft ggT & kgV kaufen für 6,00 Euro (PDF)",
         "https://payhip.com/MathemitMartha",
     )
 
