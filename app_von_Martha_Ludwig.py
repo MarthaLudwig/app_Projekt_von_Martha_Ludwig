@@ -24,7 +24,7 @@ if bereich == "Start & Übungsheft":
     )
     st.link_button(
         "Übungsheft ggT & kgV kaufen für 6,00 Euro (PDF)",
-        "https://payhip.com/MathemitMartha",
+        "https://payhip.com/b/GpcXT",
     )
 
 elif bereich == "ggT berechnen":
